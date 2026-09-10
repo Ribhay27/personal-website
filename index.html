@@ -1003,30 +1003,28 @@ footer {
         <div class="flagship-badge">★ Flagship Project</div>
         <div class="pc-top">
           <div class="pc-meta">
-            <div class="pc-num">01 / 05</div>
+            <div class="pc-num">01 / 06</div>
             <div class="pc-name">CareMetrics</div>
-            <div class="pc-sub">Healthcare Data Engineering · ML Pipeline · LLM Interface · Full-Stack</div>
+            <div class="pc-sub">Healthcare Data & Analytics Platform · ELT · ML · Full-Stack</div>
           </div>
           <div class="pc-right">
             <span class="pc-stat">↳ 5,412 U.S. hospitals</span>
-            <span class="pc-stat blue">↳ Airflow · dbt · Docker · Claude AI</span>
+            <span class="pc-stat blue">↳ Airflow · dbt · Docker · Azure · GitHub Actions</span>
             <a href="https://github.com/Ribhay27/CareMetrics" target="_blank" class="pc-gh">GitHub ↗</a>
           </div>
         </div>
         <p class="pc-desc">
-          Production-grade clinical analytics platform ingesting <strong>CMS hospital quality</strong> and <strong>CDC PLACES</strong> county health data for 5,412 U.S. hospitals. Airflow-orchestrated ETL/ELT pipeline across raw → staging → intermediate → analytics-mart layers in PostgreSQL, with <strong>15 automated dbt data-quality tests</strong> (completeness, uniqueness, referential integrity, schema consistency). XGBoost + LightGBM <strong>readmission risk model</strong> with SHAP explainability. <strong>FastAPI</strong> backend exposing curated data products. Streamlit dashboard with <strong>8 analytical views</strong>. Claude-powered <strong>natural language Text-to-SQL interface</strong>. Fully containerised with <strong>Docker Compose</strong>.
+          End-to-end healthcare data platform integrating <strong>CMS and CDC data for 5,412 U.S. hospitals</strong>, standardising hospital-quality and community-health measures into analysis-ready datasets for readmission analysis, benchmarking, and downstream modelling. Raw-to-mart <strong>ELT workflows with Airflow and dbt</strong> — incremental processing, dependency management, <strong>15 automated tests</strong>, freshness checks, retries, logging, and backfills. Hospital-level and peer benchmarking across readmissions, patient experience, and quality measures. <strong>Containerised PostgreSQL, Airflow, FastAPI, and Streamlit services</strong> with <strong>Azure Blob Storage</strong> and <strong>GitHub Actions CI/CD</strong>.
         </p>
         <div class="pc-pills">
           <span class="pill pill-g">Apache Airflow</span>
           <span class="pill pill-g">dbt</span>
           <span class="pill pill-g">PostgreSQL</span>
           <span class="pill pill-g">Docker</span>
-          <span class="pill pill-g">XGBoost</span>
-          <span class="pill pill-g">LightGBM</span>
-          <span class="pill pill-g">SHAP</span>
+          <span class="pill pill-g">Azure Blob Storage</span>
+          <span class="pill pill-g">GitHub Actions</span>
           <span class="pill pill-g">FastAPI</span>
           <span class="pill pill-g">Streamlit</span>
-          <span class="pill pill-b">Claude AI</span>
           <span class="pill pill-n">Python</span>
           <span class="pill pill-n">SQL</span>
           <span class="pill pill-n">CMS Data</span>
@@ -1040,28 +1038,86 @@ footer {
             <div class="hood-group">
               <div class="hood-group-title">Data Architecture</div>
               <div class="hood-items">
-                <div class="hood-item"><strong>Multi-layer lakehouse</strong> — raw → staging → intermediate → analytics-mart in PostgreSQL</div>
-                <div class="hood-item"><strong>Airflow DAGs</strong> orchestrate all ingestion, transformation, and quality gates end-to-end</div>
-                <div class="hood-item"><strong>15 dbt tests</strong> — completeness, uniqueness, referential integrity, schema consistency on every model</div>
-                <div class="hood-item"><strong>CMS + CDC PLACES</strong> joined across 5,412 hospitals and county-level health indicators</div>
+                <div class="hood-item"><strong>Raw → staging → intermediate → mart</strong> ELT layers in PostgreSQL, fully orchestrated by Airflow DAGs</div>
+                <div class="hood-item"><strong>15 dbt data-quality tests</strong> — completeness, uniqueness, referential integrity, schema consistency on every model</div>
+                <div class="hood-item"><strong>Incremental processing</strong> with dependency management, freshness checks, retries, logging, and backfills</div>
+                <div class="hood-item"><strong>CMS hospital quality + CDC PLACES</strong> joined across 5,412 hospitals and county health indicators</div>
               </div>
             </div>
             <div class="hood-group">
-              <div class="hood-group-title">ML & Explainability</div>
+              <div class="hood-group-title">Analytics & Benchmarking</div>
               <div class="hood-items">
-                <div class="hood-item"><strong>XGBoost + LightGBM</strong> ensemble for 30-day readmission risk prediction</div>
-                <div class="hood-item"><strong>SHAP TreeExplainer</strong> surfaces per-prediction feature attribution to clinicians</div>
-                <div class="hood-item">Temporal train/test splits prevent data leakage across hospital reporting periods</div>
-                <div class="hood-item">Risk scores served via <strong>FastAPI</strong> with curated analytical data product endpoints</div>
+                <div class="hood-item"><strong>Hospital-level and peer benchmarking</strong> across readmissions, patient experience, quality measures, and regional health</div>
+                <div class="hood-item">Analysis-ready datasets surfaced for readmission analysis, performance benchmarking, and downstream modelling</div>
+                <div class="hood-item"><strong>FastAPI</strong> backend exposing curated data products; <strong>Streamlit</strong> dashboard for interactive exploration</div>
               </div>
             </div>
             <div class="hood-group">
-              <div class="hood-group-title">LLM Interface & Dashboards</div>
+              <div class="hood-group-title">Infrastructure & CI/CD</div>
               <div class="hood-items">
-                <div class="hood-item"><strong>Claude-powered Text-to-SQL</strong> — natural language questions translated to live PostgreSQL queries</div>
-                <div class="hood-item"><strong>8 Streamlit views</strong> — readmission trends, regional heatmaps, quality benchmarks, SHAP explanations</div>
-                <div class="hood-item"><strong>Docker Compose</strong> stack — pipeline, API, and dashboard services containerised and reproducible</div>
-                <div class="hood-item">API exposes curated data products for analytics and ML consumption downstream</div>
+                <div class="hood-item"><strong>Docker Compose</strong> — PostgreSQL, Airflow, FastAPI, and Streamlit all containerised for reliable, reproducible deployment</div>
+                <div class="hood-item"><strong>Azure Blob Storage</strong> for raw data persistence and pipeline input staging</div>
+                <div class="hood-item"><strong>GitHub Actions CI/CD</strong> — automated testing, linting, and deployment on every push</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORECASTBENCH -->
+      <div class="proj-card rv d2">
+        <div class="pc-top">
+          <div class="pc-meta">
+            <div class="pc-num">02 / 06</div>
+            <div class="pc-name">ForecastBench</div>
+            <div class="pc-sub">Time-Series Research Benchmark · Deep Learning · Statistical Evaluation</div>
+          </div>
+          <div class="pc-right">
+            <span class="pc-stat">↳ 50,400 hrs · German electricity demand</span>
+            <span class="pc-stat blue">↳ DLinear · PatchTST · LSTM · XGBoost</span>
+            <a href="https://github.com/Ribhay27/time-series-forecasting-benchmark" target="_blank" class="pc-gh">GitHub ↗</a>
+          </div>
+        </div>
+        <p class="pc-desc">Research-driven time-series forecasting benchmark inspired by the <strong>DLinear (Zeng et al.)</strong> and <strong>PatchTST (Nie et al.)</strong> papers, comparing Seasonal Naive, XGBoost, DLinear, LSTM, and PatchTST on <strong>50,400 hours of real-world German electricity-demand data</strong> to test when Transformer complexity is actually justified. Built a leakage-safe forecasting pipeline with chronological validation, multi-step forecasting, lag and rolling features, and MAE/RMSE/WAPE evaluation. Established a competitive <strong>4.2% test WAPE Seasonal Naive baseline</strong> that more complex models had to meaningfully beat.</p>
+        <div class="pc-pills">
+          <span class="pill pill-g">PyTorch</span>
+          <span class="pill pill-g">XGBoost</span>
+          <span class="pill pill-g">PatchTST</span>
+          <span class="pill pill-g">DLinear</span>
+          <span class="pill pill-g">LSTM</span>
+          <span class="pill pill-n">Python</span>
+          <span class="pill pill-n">scikit-learn</span>
+          <span class="pill pill-n">pandas</span>
+          <span class="pill pill-n">NumPy</span>
+          <span class="pill pill-n">Time-Series</span>
+        </div>
+        <button class="hood-toggle" onclick="toggleHood(this)">
+          <span>Research deep dive</span><span class="arr">↓</span>
+        </button>
+        <div class="hood-body">
+          <div class="hood-grid">
+            <div class="hood-group">
+              <div class="hood-group-title">Research Motivation</div>
+              <div class="hood-items">
+                <div class="hood-item">Motivated by <strong>Zeng et al.</strong> showing DLinear outperforms many Transformers, and <strong>Nie et al.</strong> introducing PatchTST as a counter-argument</div>
+                <div class="hood-item">Core question: <strong>when is Transformer complexity actually worth it</strong> over simple statistical or ML baselines?</div>
+                <div class="hood-item">Evaluated across forecast horizons, look-back windows, training-data sizes, seasonal regimes, and peak-demand periods</div>
+              </div>
+            </div>
+            <div class="hood-group">
+              <div class="hood-group-title">Pipeline & Evaluation</div>
+              <div class="hood-items">
+                <div class="hood-item"><strong>Leakage-safe design</strong> — strict chronological train/val/test splits, no random shuffling</div>
+                <div class="hood-item">Lag features, rolling statistics, and multi-step forecasting across all models for fair comparison</div>
+                <div class="hood-item"><strong>MAE, RMSE, and WAPE</strong> evaluation; 4.2% WAPE Seasonal Naive baseline established as competitive floor</div>
+              </div>
+            </div>
+            <div class="hood-group">
+              <div class="hood-group-title">Complexity vs. Accuracy</div>
+              <div class="hood-items">
+                <div class="hood-item">Combines predictive error with <strong>training time, inference latency, and parameter count</strong> for holistic model comparison</div>
+                <div class="hood-item">Uncovered <strong>strong weekly seasonality</strong> — simple baselines surprisingly competitive on standard horizons</div>
+                <div class="hood-item">Practical guidance produced on when simpler models suffice vs. when deeper architectures provide worthwhile gains</div>
               </div>
             </div>
           </div>
@@ -1072,7 +1128,7 @@ footer {
       <div class="proj-card rv d2">
         <div class="pc-top">
           <div class="pc-meta">
-            <div class="pc-num">02 / 05</div>
+            <div class="pc-num">03 / 06</div>
             <div class="pc-name">HireLens</div>
             <div class="pc-sub">NLP · Job Market Intelligence Platform</div>
           </div>
@@ -1113,7 +1169,7 @@ footer {
       <div class="proj-card rv d3">
         <div class="pc-top">
           <div class="pc-meta">
-            <div class="pc-num">03 / 05</div>
+            <div class="pc-num">04 / 06</div>
             <div class="pc-name">SBA Loan Predictor</div>
             <div class="pc-sub">ML · Credit Risk Modeling · Explainability</div>
           </div>
@@ -1133,7 +1189,7 @@ footer {
       <div class="proj-card rv d4">
         <div class="pc-top">
           <div class="pc-meta">
-            <div class="pc-num">04 / 05</div>
+            <div class="pc-num">05 / 06</div>
             <div class="pc-name">FitPro</div>
             <div class="pc-sub">ML · Fitness Analytics Platform</div>
           </div>
@@ -1153,7 +1209,7 @@ footer {
       <div class="proj-card rv d5">
         <div class="pc-top">
           <div class="pc-meta">
-            <div class="pc-num">05 / 05</div>
+            <div class="pc-num">06 / 06</div>
             <div class="pc-name">EchoMind AI</div>
             <div class="pc-sub">LLM · Mental Health Journaling</div>
           </div>
@@ -1403,7 +1459,7 @@ function buildSk(id, items) {
   el.innerHTML = rep.map((s,i) => `<span class="sk-chip${i%items.length<5?' a':''}">${s}</span>`).join('');
 }
 buildMq('mq1', allsk, true);
-buildSk('sk1', ['Python','Apache Airflow','dbt','XGBoost','PostgreSQL','spaCy','PyTorch','SQL','Azure','ETL','Spark','Docker','SHAP','Claude AI']);
+buildSk('sk1', ['Python','Apache Airflow','dbt','XGBoost','PostgreSQL','spaCy','PyTorch','SQL','Azure','ETL','Spark','Docker','SHAP','Claude AI','PatchTST','LSTM']);
 buildSk('sk2', ['TensorFlow','pandas','Tableau','FastAPI','Streamlit','CatBoost','NumPy','scikit-learn','Git','Power BI','LightGBM','Databricks','R','Scala']);
 
 /* ── REVEAL ON SCROLL ── */
