@@ -46,3 +46,29 @@ for (const mobile of [false, true]) {
     }
   });
 }
+
+test('project count and displayed numbers match the project list', () => {
+  const section = markup.match(/<section id="work">([\s\S]*?)<\/section>/)[1];
+  const total = Number(section.match(/<sup>(\d+)<\/sup>/)[1]);
+  const numbers = Array.from(section.matchAll(/<summary><small>(\d+)<\/small>/g), m => Number(m[1]));
+  assert.equal(total, section.match(/<details\b/g).length);
+  assert.deepEqual(numbers, Array.from({length: total}, (_, i) => i + 1));
+});
+
+test('Sunset opens on startup and browser history restore', () => {
+  const init = script.slice(script.indexOf('selectLook(0)'), script.indexOf('mobile.onchange='));
+  const handlers = {};
+  const state = {
+    location: {search: '?theme=graphite'},
+    current: 7,
+    selectLook(id) { state.current = id; },
+    window: {addEventListener(name, handler) { handlers[name] = handler; }}
+  };
+  vm.runInNewContext(init, state);
+  assert.equal(state.current, 0);
+  state.current = 8;
+  handlers.pageshow({persisted: false});
+  assert.equal(state.current, 8);
+  handlers.pageshow({persisted: true});
+  assert.equal(state.current, 0);
+});
