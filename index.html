@@ -1142,7 +1142,7 @@ const looks={
 2:['Obsidian','#090908','#e7c991','#fff9eb','#ccc7ba','#342b1a','BodoniModa','9']}
 const root=document.documentElement,chooser=$('#picker'),opener=$('#themes'),list=$('#options')
 let current=0
-try{const value=Number(localStorage.getItem('rs.design'));if(order.includes(value))current=value}catch{}
+
 const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
 function illustration(k,phone){
 if(!k)return scenery(phone)
@@ -1266,7 +1266,7 @@ function paint(){
 }else if(!reduced.matches && art.animate)$('#orbit').animate([{transform:'translateY(45px)',opacity:.5},{transform:'translateY(0)',opacity:1}],{duration:1800,easing:'ease-out'})
 }
 const buttons=Array.from(list.querySelectorAll('button'))
-function selectLook(id,save){
+function selectLook(id){
  current=id
  const [name,bg,accent,fg,muted,wash,font,size]=looks[id]
  if(id)root.dataset.look=id
@@ -1276,16 +1276,18 @@ function selectLook(id,save){
  opener.title='Change theme · '+name
  opener.setAttribute('aria-label','Themes, current theme '+name)
  paint()
- if(save&&previewId!==undefined)try{const url=new URL(location.href);url.searchParams.delete('theme');history.replaceState(null,'',url)}catch{}
- if(save)try{localStorage.setItem('rs.design',String(id))}catch{}
+
+
 }
-buttons.forEach((btn,i)=>btn.onclick=()=>{chooser.close();selectLook(order[i],true)})
+buttons.forEach((btn,i)=>btn.onclick=()=>{chooser.close();selectLook(order[i])})
 opener.onclick=()=>{if($('nav').classList.contains('open'))$('#menu').click();chooser.showModal();buttons[order.indexOf(current)].focus()}
 $('#dismiss').onclick=()=>chooser.close()
 chooser.onclick=e=>{if(e.target===chooser){const r=chooser.getBoundingClientRect();if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)chooser.close()}}
-const requestedTheme=new URLSearchParams(location.search).get('theme')
-const previewId=order.find(id=>looks[id][0].toLowerCase()===requestedTheme)
-selectLook(previewId??current,false)
+// A theme selection is temporary, including when the browser restores a cached page.
+selectLook(0)
+window.addEventListener('pageshow',event=>{
+ if(event.persisted && current!==0)selectLook(0)
+})
 mobile.onchange=paint;matchMedia('(max-width:599px)').onchange=paint
 $('.scene').onpointermove=e=>{if(current!==7&&!mobile.matches&&!reduced.matches)art.style.transform='translate('+(e.clientX/innerWidth-.5)*-24+'px,'+(e.clientY/innerHeight-.5)*-14+'px)'}
 $('.scene').onpointerleave=()=>art.style.transform=''
