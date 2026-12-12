@@ -2,7 +2,7 @@
 
 [Visit the portfolio](https://ribhaysingh.vercel.app/)
 
-My work in data science and software engineering, including electricity demand forecasting, credit risk modeling, and hospital quality analysis. Each project has an expandable overview and a link to its source.
+My work in data science and software engineering, including electricity demand forecasting, [e-commerce product analytics](https://github.com/Ribhay27/purchasepath-analytics), credit risk modeling, and hospital quality analysis. Each project has an expandable overview and a link to its source.
 
 ## Run locally
 
@@ -14,12 +14,9 @@ For a local server, run this command from the repository root.
 python3 -m http.server 8000
 ```
 
-Open [localhost:8000](http://localhost:8000/). Use the appearance button next to the initials to change themes. These links preview individual themes without replacing your saved preference.
+Open [localhost:8000](http://localhost:8000/). Sunset opens every time. Use **Themes** to try Graphite, Folio, or Obsidian for the current visit. Reloading the page or returning through browser history restores Sunset.
 
-- [Sunset](http://localhost:8000/?theme=sunset) — the default Phoenix landscape
-- [Graphite](http://localhost:8000/?theme=graphite) — an interactive trefoil knot
-- [Folio](http://localhost:8000/?theme=folio) — a light layout with geometric line art
-- [Obsidian](http://localhost:8000/?theme=obsidian) — a gold sculpture on a dark background
+[Open PurchasePath directly](http://localhost:8000/#purchasepath) to see the BigQuery and Tableau project.
 
 ## Checks
 
@@ -31,4 +28,4 @@ node --test tests/portfolio.test.cjs
 
 The checks cover internal navigation, project links, and SVG references for desktop and mobile artwork. They also guard against duplicate IDs that can cause a gradient to disappear when switching themes.
 
-For a visual check, switch through all four themes on a phone and a desktop, refresh to verify the saved selection, and open the project summaries using the keyboard. Check Graphite's pause control with motion enabled.
+For a visual check, switch through all four themes on a phone and a desktop, refresh to verify that Sunset returns, and open the project summaries using the keyboard. Check Graphite's pause control with motion enabled.
